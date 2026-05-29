@@ -365,7 +365,7 @@ install_dev_setup_skill() {
     cat > "$SKILL_FILE" << 'SKILL_EOF'
 ---
 name: dev-setup
-description: Verify and configure the development environment — GitHub account, org membership, pre-commit hooks, and marketplace access. Run once per staff member, or re-run to diagnose issues.
+description: Verify and configure the development environment — GitHub account, org membership, and marketplace access. Run once per staff member, or re-run to diagnose issues.
 ---
 
 # /dev-setup — Vibe Coding Environment Setup
@@ -381,7 +381,7 @@ The source of truth for this file is `InterWorks/claude-plugins` (for version co
 - **Windows:** The custom InterWorks installer drops this skill file into `~/.claude/skills/dev-setup/SKILL.md` so `/dev-setup` is available immediately, before marketplace access is configured. The installer also handles Git, Node.js, and Claude Code itself.
 - **macOS:** The macOS installer likewise places this skill file on disk as part of installing Claude Code components.
 
-This skill then guides the user through everything the installer doesn't handle directly: GitHub account setup, org membership, Python, pre-commit/gitleaks, and marketplace access.
+This skill then guides the user through everything the installer doesn't handle directly: GitHub account setup, org membership, Python, and marketplace access.
 
 Once this skill gets the user into the InterWorks GitHub org, **server-managed settings** connects their Claude Code to the private plugin marketplace (`InterWorks/claude-plugins`), which delivers the remaining `/interworks:*` skills (starting with `/interworks:dev-new-project`) automatically.
 
@@ -508,30 +508,7 @@ gh api /orgs/InterWorks/teams/all-members/memberships/{username} --jq '.state' 2
 - Explain: "We add everyone to the 'All Members' team so you can see shared repos across the org. This is our workaround since GitHub Teams plan doesn't support 'internal' repo visibility."
 - **Note:** This requires the authenticated user to have team maintainer or org admin permissions. If the API call fails due to permissions, skip this step — the user will be added by an admin.
 
-## Step 4: Pre-commit (gitleaks)
-
-**Check:** Run `pre-commit --version`.
-
-**If missing:**
-- Install pre-commit: `pip install pre-commit` (or `pip3 install pre-commit`).
-
-**Configure globally:**
-- Create or update the global pre-commit config so gitleaks runs on every repo by default.
-- `git config --global init.templateDir ~/.git-template`
-- Create `~/.git-template/hooks/` if it doesn't exist.
-- Run `pre-commit init-templatedir ~/.git-template` to install hooks into the global template.
-- Create `~/.pre-commit-config.yaml` with:
-```yaml
-repos:
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.21.2
-    hooks:
-      - id: gitleaks
-```
-
-**Verify:** Create a temp repo, stage a file, and confirm pre-commit runs gitleaks.
-
-## Step 5: Install the InterWorks Plugin
+## Step 4: Install the InterWorks Plugin
 
 > **Prerequisite:** This step requires InterWorks GitHub org membership (Step 3). If org membership is still pending, skip this step and tell the user to re-run `/dev-setup` after they've been added.
 
@@ -554,7 +531,7 @@ Install at **user scope** so it's available across all your projects.
 - Restart Claude Code if you only just gained org access (server-managed settings are polled at startup and hourly).
 - If it's still not visible after a restart, ask in **#iw-ai** on Slack.
 
-## Step 6: Smoke Test
+## Step 5: Smoke Test
 
 Run a quick verification of everything:
 
@@ -562,11 +539,10 @@ Run a quick verification of everything:
 2. `gh auth status` — GitHub CLI is authenticated
 3. `node --version` — Node.js is available
 4. `python3 --version` (or `python --version`) — Python is available
-5. `pre-commit --version` — pre-commit is installed
-6. `gh api /user/memberships/orgs/InterWorks --jq '.state'` — org membership is active
-7. `gh api /user --jq '.name'` — GitHub profile Name is set
-8. `gh api /orgs/InterWorks/teams/all-members/memberships/{username} --jq '.state'` — in "All Members" team (if org access is active)
-9. Confirm `/interworks:dev-new-project` is installed and available (if org access is active)
+5. `gh api /user/memberships/orgs/InterWorks --jq '.state'` — org membership is active
+6. `gh api /user --jq '.name'` — GitHub profile Name is set
+7. `gh api /orgs/InterWorks/teams/all-members/memberships/{username} --jq '.state'` — in "All Members" team (if org access is active)
+8. Confirm `/interworks:dev-new-project` is installed and available (if org access is active)
 
 Present a final summary:
 - Green checkmarks for everything that passed
@@ -577,7 +553,7 @@ Present a final summary:
 ## Tone & Approach
 
 - **You are a helpful coworker, not a manual.** Speak conversationally.
-- **Explain the "why" briefly** — e.g., "We use gitleaks to automatically catch any passwords or API keys before they get committed to code."
+- **Explain the "why" briefly** — e.g., "We add you to the InterWorks GitHub org so you can access shared repos and templates."
 - **Don't overwhelm.** Show progress, celebrate small wins ("Git is installed!"), keep momentum.
 - **If something fails, troubleshoot.** Don't just say "installation failed" — look at the error, suggest fixes, try alternatives.
 - **Never ask the user to figure out technical details.** If you need their name and email, ask for their name and email — don't ask them to "configure git" and hand them a command to fill in.
@@ -711,7 +687,7 @@ show_completion_message() {
         echo
     fi
     echo -e "\033[33mNext step:\033[0m Open Claude Code and run \033[36m/dev-setup\033[0m to complete your environment setup"
-    echo "           (GitHub account, org membership, Python, pre-commit, and more)."
+    echo "           (GitHub account, org membership, Python, and more)."
     echo
     echo -e "\033[90mInstallation log saved to: $LOG_FILE\033[0m"
     echo

@@ -682,7 +682,7 @@ function Show-CompletionMessage {
     Write-Host "Next step: " -ForegroundColor Yellow -NoNewline
     Write-Host "Open Claude Code and run " -ForegroundColor White -NoNewline
     Write-Host "/dev-setup" -ForegroundColor Cyan -NoNewline
-    Write-Host " to complete your environment setup (GitHub, Python, pre-commit, and more)." -ForegroundColor White
+    Write-Host " to complete your environment setup (GitHub, Python, and more)." -ForegroundColor White
     Write-Host ""
     Write-Host "Installation log saved to: $($Script:Config.LogFile)" -ForegroundColor Gray
     Write-Host ""

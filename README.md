@@ -43,7 +43,7 @@ Both installers present an interactive menu:
 
 1. **Open a new terminal** (or restart VSCode) for PATH changes to take effect
 2. Run `claude` to log in to your Anthropic account and start using Claude Code CLI
-3. Open Claude Code and run `/dev-setup` to complete your environment setup (GitHub account, org membership, Python, pre-commit, and more)
+3. Open Claude Code and run `/dev-setup` to complete your environment setup (GitHub account, org membership, Python, and more)
 
 ### Troubleshooting
 
